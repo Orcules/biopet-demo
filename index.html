@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biopet | אהבה על ארבע</title>
+  <meta name="description" content="Biopet: כל מה שחיית המחמד שלכם צריכה, במקום אחד.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ══════════ LOADER ══════════ -->
+  <div class="loader" id="loader">
+    <div class="loader__logo" aria-hidden="true">
+      <span>B</span><span>i</span><span>o</span><span>p</span><span>e</span><span>t</span>
+    </div>
+    <div class="loader__paw" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>
+    </div>
+  </div>
+
+  <!-- ══════════ CURSOR ══════════ -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ══════════ SCROLL PROGRESS ══════════ -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ══════════ NAV ══════════ -->
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#top" data-hover>
+      <span class="nav__paw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg></span> Biopet
+    </a>
+    <nav class="nav__links">
+      <a href="#product" data-hover>המוצר</a>
+      <a href="#categories" data-hover>קטגוריות</a>
+      <a href="#about" data-hover>אודות</a>
+      <a href="#contact" data-hover>צור קשר</a>
+    </nav>
+    <a class="nav__cta" href="#product" data-hover>לחנות</a>
+  </header>
+
+  <main id="top">
+
+    <!-- ══════════ HERO ══════════ -->
+    <section class="hero" id="hero">
+      <div class="hero__media" id="heroMedia">
+        <video class="hero__video" id="heroVideo" src="assets/hero-video.mp4" muted loop playsinline autoplay preload="auto"></video>
+        <canvas class="hero__canvas" id="heroCanvas" aria-label="Biopet"></canvas>
+      </div>
+
+      <div class="hero__corner hero__corner--right">חנות הבוטיק לחיות מחמד</div>
+      <div class="hero__corner hero__corner--left">תל אביב 2026</div>
+
+      <div class="hero__content">
+        <h1 class="hero__title split-words">אהבה על ארבע</h1>
+        <p class="hero__sub split-words">כל מה שחיית המחמד שלכם צריכה, במקום אחד</p>
+      </div>
+
+      <div class="hero__scroll-cue" aria-hidden="true">
+        <span>גללו למטה</span>
+        <div class="hero__scroll-line"></div>
+      </div>
+
+      <div class="hero__blob hero__blob--a" aria-hidden="true"></div>
+      <div class="hero__blob hero__blob--b" aria-hidden="true"></div>
+    </section>
+
+    <!-- ══════════ MARQUEE ══════════ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__inner">
+          <span>Biopet</span><i>✦</i><span>חברים על ארבע</span><i>✦</i>
+          <span>מזון</span><i>✦</i><span>צעצועים</span><i>✦</i>
+          <span>אופנה</span><i>✦</i><span>טיפוח</span><i>✦</i>
+        </div>
+        <div class="marquee__inner">
+          <span>Biopet</span><i>✦</i><span>חברים על ארבע</span><i>✦</i>
+          <span>מזון</span><i>✦</i><span>צעצועים</span><i>✦</i>
+          <span>אופנה</span><i>✦</i><span>טיפוח</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ STATEMENT ══════════ -->
+    <section class="statement" id="about">
+      <p class="statement__kicker reveal">מי אנחנו</p>
+      <h2 class="statement__text" id="statementText">
+        אנחנו לא עוד חנות לחיות מחמד. אנחנו הבית של מי שאוהב אותן באמת. מזון, אופנה, טיפוח וצעצועים שנבחרו אחד אחד, באהבה.
+      </h2>
+
+      <div class="stats">
+        <div class="stat reveal">
+          <b dir="ltr"><i>+</i><span class="stat__num" data-count="1200">0</span></b>
+          <span class="stat__label">מוצרים בקטלוג</span>
+        </div>
+        <div class="stat reveal">
+          <b dir="ltr"><span class="stat__num" data-count="24">0</span></b>
+          <span class="stat__label">שעות עד הדלת שלכם</span>
+        </div>
+        <div class="stat reveal">
+          <b dir="ltr"><span class="stat__num" data-count="99">0</span><i>%</i></b>
+          <span class="stat__label">זנבות מכשכשים</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ PRODUCT — SCROLL SCRUB ══════════ -->
+    <section class="product" id="product">
+      <div class="product__sticky">
+
+        <div class="product__media" id="scrubWrap" data-hover>
+          <video id="scrubVideo" src="assets/product-video-scrub.mp4" muted playsinline preload="metadata"></video>
+          <div class="product__overlay" aria-hidden="true"></div>
+          <div class="product__glow" aria-hidden="true"></div>
+        </div>
+
+        <div class="product__badge product__badge--a" id="badgeA">140 גרם, קל ונעים</div>
+        <div class="product__badge product__badge--b" id="badgeB">לכל שלבי החיים</div>
+        <div class="product__steps-nav" aria-hidden="true">
+          <span class="is-on">01</span><span>02</span><span>03</span>
+        </div>
+        <div class="scrub-bar" aria-hidden="true"><i id="scrubFill"></i></div>
+        <button class="spin-btn" id="zoomChip" data-hover aria-label="לחצו לסיבוב חופשי של המוצר">
+          <svg class="spin-btn__ring" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <path id="spinTextPath" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/>
+            </defs>
+            <text>
+              <textPath href="#spinTextPath" xlink:href="#spinTextPath">360°&#160;&#160;·&#160;&#160;360°&#160;&#160;·&#160;&#160;360°&#160;&#160;·&#160;&#160;360°&#160;&#160;·&#160;&#160;360°&#160;&#160;·&#160;&#160;</textPath>
+            </text>
+          </svg>
+          <span class="spin-btn__core" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+          </span>
+        </button>
+
+        <div class="product__copy">
+            <div class="product__step is-active" data-step="0">
+              <span class="chip chip--purple">בגדים לכלבים</span>
+              <h3 class="product__name">סוודר סגול</h3>
+              <p class="product__tag">חמימות, סטייל ואלגנטיות בגוון סגול בוהק.</p>
+            </div>
+
+            <div class="product__step" data-step="1">
+              <span class="chip">חשוב לנו שתדעו</span>
+              <p class="product__desc">
+                סוודר סרוג בדוגמת צמות עם צווארון גבוה, למראה מוקפד וחורפי.
+                הגוון הסגול הבולט מבטיח שלכלב שלכם יהיה נעים, ושהמראה שלו יהיה בלתי נשכח.
+              </p>
+              <span class="chip chip--ghost">מתאים לכל שלבי החיים</span>
+            </div>
+
+            <div class="product__step" data-step="2">
+              <span class="chip">המפרט המלא</span>
+              <ul class="product__specs-mini">
+                <li><b>קטגוריה</b><span>בגדים לכלבים</span></li>
+                <li><b>קוד פריט</b><span>5555685</span></li>
+                <li><b>משקל</b><span>140 גרם</span></li>
+                <li><b>ברקוד</b><span>7290113309913</span></li>
+              </ul>
+              <a class="btn btn--purple" href="#specs" data-hover>הוסיפו לסל</a>
+            </div>
+          </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════ SPECS CARDS ══════════ -->
+    <section class="specs" id="specs">
+      <p class="specs__kicker reveal">בקטנה, על הסוודר</p>
+      <h2 class="specs__title reveal">כל הפרטים הקטנים</h2>
+
+      <div class="specs__grid">
+        <div class="spec-card spec-card--img reveal" data-hover>
+          <img src="assets/product.jpg" alt="צילום מוצר: סוודר סגול לכלב">
+          <span class="spec-card__flag">הדוגמן שלנו</span>
+        </div>
+        <div class="spec-card reveal" data-hover>
+          <div class="spec-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div>
+          <h4>קטגוריה</h4>
+          <p>בגדים לכלבים</p>
+        </div>
+        <div class="spec-card reveal" data-hover>
+          <div class="spec-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div>
+          <h4>קוד פריט</h4>
+          <p>5555685</p>
+        </div>
+        <div class="spec-card reveal" data-hover>
+          <div class="spec-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><path d="M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.925-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z"/></svg></div>
+          <h4>משקל</h4>
+          <p>140 גרם</p>
+        </div>
+        <div class="spec-card reveal" data-hover>
+          <div class="spec-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/></svg></div>
+          <h4>ברקוד</h4>
+          <p>7290113309913</p>
+        </div>
+        <div class="spec-card reveal" data-hover>
+          <div class="spec-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg></div>
+          <h4>שלב חיים</h4>
+          <p>כל שלבי החיים</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ CATEGORIES ══════════ -->
+    <section class="categories" id="categories">
+      <p class="categories__kicker reveal">מה תמצאו אצלנו</p>
+      <h2 class="categories__title reveal">הקטגוריות שלנו</h2>
+
+      <div class="categories__grid">
+        <a class="cat-card reveal" href="#product" data-hover>
+          <span class="cat-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></svg></span>
+          <h3>מזון וחטיפים</h3>
+          <p>תזונה מדויקת לכל גזע וגיל</p>
+          <span class="cat-card__arrow">←</span>
+        </a>
+        <a class="cat-card reveal" href="#product" data-hover>
+          <span class="cat-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="12" x="3" y="8" rx="1"/><path d="M10 8V5c0-.6-.4-1-1-1H6a1 1 0 0 0-1 1v3"/><path d="M19 8V5c0-.6-.4-1-1-1h-3a1 1 0 0 0-1 1v3"/></svg></span>
+          <h3>צעצועים</h3>
+          <p>שעות של משחק ואושר</p>
+          <span class="cat-card__arrow">←</span>
+        </a>
+        <a class="cat-card reveal" href="#product" data-hover>
+          <span class="cat-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></span>
+          <h3>בגדים ואופנה</h3>
+          <p>סטייל שמחמם את הלב</p>
+          <span class="cat-card__arrow">←</span>
+        </a>
+        <a class="cat-card reveal" href="#product" data-hover>
+          <span class="cat-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><line x1="10" x2="8" y1="5" y2="7"/><line x1="2" x2="22" y1="12" y2="12"/><line x1="7" x2="7" y1="19" y2="21"/><line x1="17" x2="17" y1="19" y2="21"/></svg></span>
+          <h3>טיפוח והיגיינה</h3>
+          <p>פרווה נקייה, חיה מאושרת</p>
+          <span class="cat-card__arrow">←</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="footer" id="contact">
+    <div class="footer__cta">
+      <h2 class="split-words">מוכנים לפנק אותן?</h2>
+      <a class="btn btn--light" href="#top" data-hover>לחנות המלאה ←</a>
+    </div>
+    <div class="footer__giant" aria-hidden="true">Biopet</div>
+    <div class="footer__bottom">
+      <span>Biopet 2026, דמו עיצובי</span>
+      <span>info@biopet.co.il</span>
+      <span>נבנה באהבה</span>
+    </div>
+  </footer>
+
+  <!-- ══════════ PRODUCT LIGHTBOX ══════════ -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox__backdrop" id="lightboxBackdrop"></div>
+    <figure class="lightbox__card">
+      <button class="lightbox__close" id="lightboxClose" aria-label="סגירה" data-hover>✕</button>
+      <video id="lightboxVideo" muted playsinline preload="auto"></video>
+      <figcaption class="lightbox__meta">
+        <div>
+          <h3 id="lightboxTitle">סוודר סגול</h3>
+          <span>קוד פריט 5555685</span>
+        </div>
+        <div class="lightbox__hint">
+          <span class="lightbox__hint-icon">⟷</span>
+          גררו עם העכבר כדי לסובב את המוצר
+        </div>
+      </figcaption>
+    </figure>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="js/fluid.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
