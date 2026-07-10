@@ -157,12 +157,13 @@
       return (uv - 0.5) * scale + 0.5;
     }
     void main () {
-      vec2 baseUv = coverUv(vUv, uBaseImageAspect, uPlaneAspect);
-      baseUv.y -= uOffsetY;
+      /* Lift the artwork up in SCREEN space (constant fraction of the
+         viewport height at every aspect ratio), so BOTH layers move by the
+         exact same amount and stay locked to each other — fully responsive. */
+      vec2 sUv = vUv - vec2(0.0, uOffsetY);
+      vec2 baseUv = clamp(coverUv(sUv, uBaseImageAspect, uPlaneAspect), 0.001, 0.999);
       vec4 baseColor = texture2D(uBaseTexture, baseUv);
-      vec2 revealUv = coverUv(vUv, uRevealImageAspect, uPlaneAspect);
-      revealUv.y -= uOffsetY;
-      revealUv = clamp(revealUv, 0.001, 0.999);
+      vec2 revealUv = clamp(coverUv(sUv, uRevealImageAspect, uPlaneAspect), 0.001, 0.999);
       vec4 revealColor = texture2D(uRevealTexture, revealUv);
       float dye = texture2D(uDye, vUv).x;
       float raw = dye * uRevealSize;

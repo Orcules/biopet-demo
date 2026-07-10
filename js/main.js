@@ -148,41 +148,38 @@ function initSoftBrushFallback() {
   let heroW = 0, heroH = 0, last = null;
   let fbPaused = false;
 
-  function drawLogo(alpha) {
-    if (!logoImg.complete || !logoImg.naturalWidth) return;
-    const s = Math.max(heroW / logoImg.naturalWidth, heroH / logoImg.naturalHeight);
-    const w = logoImg.naturalWidth * s;
-    const h = logoImg.naturalHeight * s;
-    hctx.save();
-    hctx.globalAlpha = alpha;
-    hctx.globalCompositeOperation = 'source-over';
-    /* lifted up so the headline never covers the mark */
-    hctx.drawImage(logoImg, (heroW - w) / 2, (heroH - h) / 2 - h * 0.115, w, h);
-    hctx.restore();
+  /* Matches the WebGL shader: lift both layers by the same fraction of the
+     viewport height, each covered with its own aspect → locked & responsive. */
+  const OFFSET = 0.115;
+  const scratch = document.createElement('canvas'); // logo with reveal holes
+  const sctx = scratch.getContext('2d');
+  const mask = document.createElement('canvas');    // opaque = revealed
+  const mctx = mask.getContext('2d');
+
+  function coverRect(iw, ih) {
+    const s = Math.max(heroW / iw, heroH / ih);
+    const w = iw * s, h = ih * s;
+    return { x: (heroW - w) / 2, y: (heroH - h) / 2 - heroH * OFFSET, w, h };
   }
   function size() {
     heroW = heroMedia.clientWidth;
     heroH = heroMedia.clientHeight;
-    canvas2d.width = heroW * dpr;
-    canvas2d.height = heroH * dpr;
-    hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drawLogo(1);
+    [canvas2d, scratch, mask].forEach((c) => { c.width = heroW * dpr; c.height = heroH * dpr; });
+    [hctx, sctx, mctx].forEach((c) => c.setTransform(dpr, 0, 0, dpr, 0, 0));
   }
   if (logoImg.complete && logoImg.naturalWidth) size();
   else logoImg.addEventListener('load', size);
   window.addEventListener('resize', size);
 
-  function softStamp(x, y, r) {
-    const g = hctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, 'rgba(0,0,0,0.55)');
-    g.addColorStop(1, 'rgba(0,0,0,0)');
-    hctx.save();
-    hctx.globalCompositeOperation = 'destination-out';
-    hctx.fillStyle = g;
-    hctx.beginPath();
-    hctx.arc(x, y, r, 0, Math.PI * 2);
-    hctx.fill();
-    hctx.restore();
+  function stampMask(x, y, r) {
+    const g = mctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, 'rgba(255,255,255,0.55)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    mctx.globalCompositeOperation = 'source-over';
+    mctx.fillStyle = g;
+    mctx.beginPath();
+    mctx.arc(x, y, r, 0, Math.PI * 2);
+    mctx.fill();
   }
   function brushTo(x, y) {
     if (!last) { last = { x, y }; return; }
@@ -190,11 +187,33 @@ function initSoftBrushFallback() {
     const dist = Math.hypot(dx, dy);
     const steps = Math.max(1, Math.floor(dist / 10));
     for (let i = 1; i <= steps; i++) {
-      softStamp(last.x + (dx * i) / steps, last.y + (dy * i) / steps, 70 + Math.min(dist, 90));
+      stampMask(last.x + (dx * i) / steps, last.y + (dy * i) / steps, 70 + Math.min(dist, 90));
     }
     last = { x, y };
   }
-  gsap.ticker.add(() => { if (heroW && !fbPaused) drawLogo(0.045); });
+  gsap.ticker.add(() => {
+    if (!heroW || fbPaused || !logoImg.complete || !logoImg.naturalWidth) return;
+    /* heal the reveal a little every frame */
+    mctx.globalCompositeOperation = 'destination-out';
+    mctx.fillStyle = 'rgba(0,0,0,0.03)';
+    mctx.fillRect(0, 0, heroW, heroH);
+    mctx.globalCompositeOperation = 'source-over';
+
+    /* scratch = logo with holes punched where revealed */
+    const lr = coverRect(logoImg.naturalWidth, logoImg.naturalHeight);
+    sctx.globalCompositeOperation = 'source-over';
+    sctx.clearRect(0, 0, heroW, heroH);
+    sctx.drawImage(logoImg, lr.x, lr.y, lr.w, lr.h);
+    sctx.globalCompositeOperation = 'destination-out';
+    sctx.drawImage(mask, 0, 0, heroW, heroH);
+
+    /* composite: video base (same cover+lift) + logo-with-holes on top */
+    const vr = coverRect(heroVideo.videoWidth || 1280, heroVideo.videoHeight || 720);
+    hctx.globalCompositeOperation = 'source-over';
+    hctx.clearRect(0, 0, heroW, heroH);
+    try { hctx.drawImage(heroVideo, vr.x, vr.y, vr.w, vr.h); } catch (e) {}
+    hctx.drawImage(scratch, 0, 0, heroW, heroH);
+  });
   heroMedia.addEventListener('pointermove', (e) => {
     if (fbPaused) return;
     const rect = heroMedia.getBoundingClientRect();
